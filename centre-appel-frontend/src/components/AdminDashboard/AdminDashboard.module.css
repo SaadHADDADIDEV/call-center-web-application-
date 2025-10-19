@@ -2,7 +2,7 @@
 .page {
   min-height: 100vh;
   background-color: #f8f9fa; /* Gris plus clair et moderne */
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .main {
@@ -12,9 +12,28 @@
   animation: fadeIn 0.5s ease-out; /* Animation d'apparition */
 }
 
+/* Added responsive padding for mobile and tablet */
+@media (max-width: 768px) {
+  .main {
+    padding: 1.5rem 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .main {
+    padding: 1rem 0.75rem;
+  }
+}
+
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* --- Header --- */
@@ -33,16 +52,46 @@
   justify-content: space-between;
 }
 
+/* Added responsive header layout for mobile */
+@media (max-width: 768px) {
+  .headerContainer {
+    padding: 1rem 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .headerContainer {
+    padding: 0.75rem 0.75rem;
+  }
+}
+
 .headerTitle {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
+/* Added responsive header title for mobile */
+@media (max-width: 640px) {
+  .headerTitle {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
 .headerTitle h1 {
   font-size: 1.5rem;
   font-weight: 700;
   color: #111827;
+}
+
+/* Added responsive font size for header title */
+@media (max-width: 640px) {
+  .headerTitle h1 {
+    font-size: 1.25rem;
+  }
 }
 
 .headerTitle p {
@@ -64,8 +113,19 @@
   transition: all 0.2s;
   background-color: #cd1e41;
 }
-/* --- Styles Généraux --- */
-/* ... (Keep existing styles for .page, .header, etc.) ... */
+
+/* Added responsive button padding for mobile */
+@media (max-width: 640px) {
+  .logoutButton {
+    padding: 0.4rem 0.8rem;
+    font-size: 0.875rem;
+  }
+}
+
+.logoutButton:hover {
+  background-color: #810e25;
+  border-color: #e5e7eb;
+}
 
 /* --- ✅ STYLES POUR LES GRAPHIQUES --- */
 .chartsGrid {
@@ -75,39 +135,49 @@
   margin-bottom: 2rem;
 }
 
-@media (min-width: 1024px) {
+/* Added responsive grid layout for tablet and desktop */
+@media (min-width: 768px) {
   .chartsGrid {
-    /* Give slightly more space to the Bar chart initially */
     grid-template-columns: 1fr 1.5fr;
-    grid-template-rows: auto auto; /* Two rows */
+    grid-template-rows: auto auto;
   }
-  /* Doughnut takes the first spot */
+
   .chartCard {
-     grid-column: 1 / 2;
-     grid-row: 1 / 2;
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
   }
-  /* Bar chart takes the second spot */
-  .chartCardLarge:nth-of-type(2) { /* Select the first .chartCardLarge */
+
+  .chartCardLarge:nth-of-type(2) {
     grid-column: 2 / 3;
     grid-row: 1 / 2;
   }
-   /* Line chart takes full width on the second row */
-  .chartCardLarge:nth-of-type(3) { /* Select the second .chartCardLarge */
-    grid-column: 1 / -1; /* Span full width */
+
+  .chartCardLarge:nth-of-type(3) {
+    grid-column: 1 / -1;
     grid-row: 2 / 3;
   }
 }
 
-.chartCard, .chartCardLarge {
+.chartCard,
+.chartCardLarge {
   background-color: white;
   border-radius: 0.75rem;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
   padding: 1.5rem;
-  display: flex; /* Use flex to control content alignment */
-  flex-direction: column; /* Stack title and chart vertically */
+  display: flex;
+  flex-direction: column;
 }
 
-.chartCard h3, .chartCardLarge h3 {
+/* Added responsive padding for mobile */
+@media (max-width: 640px) {
+  .chartCard,
+  .chartCardLarge {
+    padding: 1rem;
+  }
+}
+
+.chartCard h3,
+.chartCardLarge h3 {
   font-size: 1.1rem;
   font-weight: 600;
   color: #374151;
@@ -115,52 +185,68 @@
   text-align: center;
   border-bottom: 1px solid #f3f4f6;
   padding-bottom: 0.75rem;
-  flex-shrink: 0; /* Prevent title from shrinking */
+  flex-shrink: 0;
+}
+
+/* Added responsive font size for chart titles on mobile */
+@media (max-width: 640px) {
+  .chartCard h3,
+  .chartCardLarge h3 {
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
 }
 
 /* --- ✅ Contrôle de la taille des graphiques --- */
-/* --- Contrôle de la taille des graphiques --- */
 .chartContainer {
   position: relative;
   width: 100%;
   flex-grow: 1;
   min-height: 250px;
-  /* ✅ AJOUTS POUR CENTRER LE GRAPHIQUE */
-  display: flex;
-  justify-content: center; /* Centre horizontalement */
-  align-items: center; /* Centre verticalement (optionnel mais recommandé) */
-}
-
-/* ... (le reste de vos styles) ... */
-
-/* Le conteneur spécifique pour la courbe peut aussi bénéficier du centrage */
-.lineChartContainer {
-  position: relative;
-  width: 100%;
-  flex-grow: 1;
-  min-height: 350px;
-  /* ✅ AJOUTS POUR CENTRER LE GRAPHIQUE */
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-/* ... etc ... */
+/* Added responsive min-height for mobile */
+@media (max-width: 640px) {
+  .chartContainer {
+    min-height: 200px;
+  }
+}
 
+.lineChartContainer {
+  position: relative;
+  width: 100%;
+  flex-grow: 1;
+  min-height: 350px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Added responsive min-height for mobile */
+@media (max-width: 640px) {
+  .lineChartContainer {
+    min-height: 250px;
+  }
+}
 
 .doughnutContainer {
   position: relative;
   height: 250px;
   width: 100%;
-  max-width: 250px; /* Slightly smaller max width */
+  max-width: 250px;
   margin: 0 auto;
-  flex-shrink: 0; /* Prevent doughnut container from shrinking */
+  flex-shrink: 0;
 }
 
-/* ... (Keep existing styles for states: .loading, .emptyState, .error, .spinner) ... */
-.logoutButton:hover {
-  background-color: #810e25;
-  border-color: #e5e7eb;
+/* Added responsive size for mobile */
+@media (max-width: 640px) {
+  .doughnutContainer {
+    height: 200px;
+    max-width: 200px;
+  }
 }
 
 /* --- Actions (Bouton "Nouvelle demande") --- */
@@ -171,10 +257,26 @@
   align-items: center;
 }
 
+/* Added responsive layout for mobile */
+@media (max-width: 640px) {
+  .actionsHeader {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+}
+
 .actionsHeader h2 {
-  font-size: 1.5rem; /* Plus grand */
+  font-size: 1.5rem;
   font-weight: 700;
   color: #1f2937;
+}
+
+/* Added responsive font size for mobile */
+@media (max-width: 640px) {
+  .actionsHeader h2 {
+    font-size: 1.25rem;
+  }
 }
 
 .newButton {
@@ -190,6 +292,16 @@
   cursor: pointer;
   box-shadow: 0 4px 15px -5px rgba(79, 70, 229, 0.3);
   transition: all 0.2s ease-in-out;
+}
+
+/* Added responsive button width for mobile */
+@media (max-width: 640px) {
+  .newButton {
+    width: 100%;
+    justify-content: center;
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+  }
 }
 
 .newButton:hover {
@@ -208,9 +320,22 @@
   animation: slideDown 0.3s ease-out;
 }
 
+/* Added responsive padding for mobile */
+@media (max-width: 640px) {
+  .formCard {
+    padding: 1rem 1.25rem;
+  }
+}
+
 @keyframes slideDown {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .formTitle {
@@ -220,9 +345,29 @@
   color: #111827;
 }
 
-.form { display: flex; flex-direction: column; gap: 1rem; }
-.formGroup { display: flex; flex-direction: column; }
-.formGroup label { margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 500; color: #374151; }
+/* Added responsive font size for mobile */
+@media (max-width: 640px) {
+  .formTitle {
+    font-size: 1.1rem;
+    margin-bottom: 1rem;
+  }
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+.formGroup label {
+  margin-bottom: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
 
 .input {
   width: 100%;
@@ -240,8 +385,22 @@
   box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
 }
 
-.formActions { display: flex; gap: 0.75rem; margin-top: 1rem; }
-.submitButton, .cancelButton {
+.formActions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+/* Added responsive button layout for mobile */
+@media (max-width: 640px) {
+  .formActions {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+.submitButton,
+.cancelButton {
   padding: 0.6rem 1.2rem;
   border: none;
   border-radius: 0.5rem;
@@ -249,10 +408,30 @@
   transition: all 0.2s;
   font-weight: 500;
 }
-.submitButton { background-color: #4f46e5; color: white; }
-.submitButton:hover { background-color: #4338ca; }
-.cancelButton { background-color: #e5e7eb; color: #374151; }
-.cancelButton:hover { background-color: #d1d5db; }
+
+/* Added responsive button width for mobile */
+@media (max-width: 640px) {
+  .submitButton,
+  .cancelButton {
+    padding: 0.6rem 1rem;
+    font-size: 0.95rem;
+  }
+}
+
+.submitButton {
+  background-color: #4f46e5;
+  color: white;
+}
+.submitButton:hover {
+  background-color: #4338ca;
+}
+.cancelButton {
+  background-color: #e5e7eb;
+  color: #374151;
+}
+.cancelButton:hover {
+  background-color: #d1d5db;
+}
 
 /* --- Tableau Élégant --- */
 .tableContainer {
@@ -268,10 +447,27 @@
   border-collapse: collapse;
 }
 
-.table th, .table td {
-  padding: 1rem 1.5rem; /* Plus d'espace */
+/* Added responsive min-width for mobile */
+@media (max-width: 640px) {
+  .table {
+    min-width: 100%;
+    font-size: 0.875rem;
+  }
+}
+
+.table th,
+.table td {
+  padding: 1rem 1.5rem;
   text-align: left;
-  border-bottom: 1px solid #f3f4f6; /* Bordure plus subtile */
+  border-bottom: 1px solid #f3f4f6;
+}
+
+/* Added responsive padding for mobile */
+@media (max-width: 640px) {
+  .table th,
+  .table td {
+    padding: 0.75rem 1rem;
+  }
 }
 
 .table th {
@@ -280,7 +476,7 @@
   text-transform: uppercase;
   color: #6b7280;
   font-weight: 600;
-  letter-spacing: 0.05em; /* Aération du texte */
+  letter-spacing: 0.05em;
 }
 
 /* Animation sur les lignes du tableau */
@@ -290,12 +486,16 @@
 }
 
 .table tbody tr:hover {
-  background-color: #f8f9fa; /* Effet de survol */
+  background-color: #f8f9fa;
 }
 
 @keyframes fadeInRow {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .badge {
@@ -308,18 +508,46 @@
   text-transform: capitalize;
 }
 
-.en_cours { background-color: #fef9c3; color: #854d0e; }
-.ouvert { background-color: #dbeafe; color: #1e40af; }
-.ferme { background-color: #dcfce7; color: #166534; }
+/* Added responsive padding for mobile */
+@media (max-width: 640px) {
+  .badge {
+    padding: 0.2rem 0.6rem;
+    font-size: 0.7rem;
+  }
+}
+
+.en_cours {
+  background-color: #fef9c3;
+  color: #854d0e;
+}
+.ouvert {
+  background-color: #dbeafe;
+  color: #1e40af;
+}
+.ferme {
+  background-color: #dcfce7;
+  color: #166534;
+}
 
 /* --- États (Chargement, Erreur, Vide) --- */
-.error, .loading, .emptyState {
+.error,
+.loading,
+.emptyState {
   text-align: center;
   padding: 3rem;
   background-color: white;
   border-radius: 0.75rem;
   color: #6b7280;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* Added responsive padding for mobile */
+@media (max-width: 640px) {
+  .error,
+  .loading,
+  .emptyState {
+    padding: 2rem 1rem;
+  }
 }
 
 .error {
@@ -342,5 +570,7 @@
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
