@@ -1,0 +1,164 @@
+/* --- Arrière-plan et Conteneur Principal --- */
+.container {
+  width: 100%;
+  min-height: 100vh;
+  /* Dégradé subtil pour un look plus doux */
+  background: linear-gradient(170deg, #f3f8ff 0%, #e6e9f9 100%);
+  display: flex; /* Ajouté pour un meilleur centrage vertical sur mobile */
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+/* --- La Carte du Formulaire --- */
+.card {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+  background-color: white;
+  padding: 2.5rem; /* Espace intérieur généreux */
+  border-radius: 1rem; /* Bords plus arrondis */
+  box-shadow: 0 10px 30px -10px rgba(79, 70, 229, 0.15); /* Ombre douce et colorée */
+  animation: fadeIn 0.5s ease-out; /* Animation d'apparition */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- En-tête --- */
+.header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.iconWrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4rem;
+  height: 4rem;
+  /* Dégradé pour l'icône */
+  background: linear-gradient(135deg, #6366f1, #4f46e5);
+  border-radius: 9999px;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+}
+
+.header h1 {
+  font-size: 2rem; /* Plus grand */
+  font-weight: 800; /* Plus gras */
+  color: #111827;
+  letter-spacing: -0.02em; /* Espacement des lettres ajusté */
+}
+
+.header p {
+  color: #6b7280;
+  margin-top: 0.5rem;
+}
+
+/* --- Champs du Formulaire --- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.formGroup label {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 0.5rem;
+}
+
+.input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out; /* Animation sur le focus */
+}
+
+.input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* --- Bouton de Soumission --- */
+.submitButton {
+  width: 100%;
+  background-color: #4f46e5;
+  color: white;
+  padding: 0.85rem 0; /* Un peu plus haut */
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 600; /* Plus gras */
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  box-shadow: 0 4px 15px -5px rgba(79, 70, 229, 0.4);
+}
+
+.submitButton:hover {
+  background-color: #4338ca;
+  transform: translateY(-2px); /* Effet de lévitation */
+  box-shadow: 0 7px 20px -5px rgba(79, 70, 229, 0.5);
+}
+
+.submitButton:disabled {
+  background-color: #a5b4fc;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- Messages (Erreur et Comptes de test) --- */
+.error {
+  background-color: #fff1f2;
+  border: 1px solid #ffdde0;
+  color: #be123c;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.875rem;
+  animation: shake 0.5s; /* Animation de secousse */
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+
+.error svg {
+  margin-right: 0.75rem;
+  flex-shrink: 0;
+}
+
+.testAccounts {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: #4b5563;
+  background-color: #f9fafb;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #f3f4f6;
+}
+
+.testAccounts p {
+  margin: 0.25rem 0;
+}

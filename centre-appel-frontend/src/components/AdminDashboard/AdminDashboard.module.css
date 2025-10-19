@@ -1,0 +1,346 @@
+/* --- Police et Styles Généraux --- */
+.page {
+  min-height: 100vh;
+  background-color: #f8f9fa; /* Gris plus clair et moderne */
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+.main {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  animation: fadeIn 0.5s ease-out; /* Animation d'apparition */
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Header --- */
+.header {
+  background-color: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.headerContainer {
+  max-width: 80rem;
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.headerTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.headerTitle h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.headerTitle p {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.logoutButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  color: whitesmoke;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  background-color: #cd1e41;
+}
+/* --- Styles Généraux --- */
+/* ... (Keep existing styles for .page, .header, etc.) ... */
+
+/* --- ✅ STYLES POUR LES GRAPHIQUES --- */
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .chartsGrid {
+    /* Give slightly more space to the Bar chart initially */
+    grid-template-columns: 1fr 1.5fr;
+    grid-template-rows: auto auto; /* Two rows */
+  }
+  /* Doughnut takes the first spot */
+  .chartCard {
+     grid-column: 1 / 2;
+     grid-row: 1 / 2;
+  }
+  /* Bar chart takes the second spot */
+  .chartCardLarge:nth-of-type(2) { /* Select the first .chartCardLarge */
+    grid-column: 2 / 3;
+    grid-row: 1 / 2;
+  }
+   /* Line chart takes full width on the second row */
+  .chartCardLarge:nth-of-type(3) { /* Select the second .chartCardLarge */
+    grid-column: 1 / -1; /* Span full width */
+    grid-row: 2 / 3;
+  }
+}
+
+.chartCard, .chartCardLarge {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem;
+  display: flex; /* Use flex to control content alignment */
+  flex-direction: column; /* Stack title and chart vertically */
+}
+
+.chartCard h3, .chartCardLarge h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0 0 1.5rem 0;
+  text-align: center;
+  border-bottom: 1px solid #f3f4f6;
+  padding-bottom: 0.75rem;
+  flex-shrink: 0; /* Prevent title from shrinking */
+}
+
+/* --- ✅ Contrôle de la taille des graphiques --- */
+/* --- Contrôle de la taille des graphiques --- */
+.chartContainer {
+  position: relative;
+  width: 100%;
+  flex-grow: 1;
+  min-height: 250px;
+  /* ✅ AJOUTS POUR CENTRER LE GRAPHIQUE */
+  display: flex;
+  justify-content: center; /* Centre horizontalement */
+  align-items: center; /* Centre verticalement (optionnel mais recommandé) */
+}
+
+/* ... (le reste de vos styles) ... */
+
+/* Le conteneur spécifique pour la courbe peut aussi bénéficier du centrage */
+.lineChartContainer {
+  position: relative;
+  width: 100%;
+  flex-grow: 1;
+  min-height: 350px;
+  /* ✅ AJOUTS POUR CENTRER LE GRAPHIQUE */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ... etc ... */
+
+
+.doughnutContainer {
+  position: relative;
+  height: 250px;
+  width: 100%;
+  max-width: 250px; /* Slightly smaller max width */
+  margin: 0 auto;
+  flex-shrink: 0; /* Prevent doughnut container from shrinking */
+}
+
+/* ... (Keep existing styles for states: .loading, .emptyState, .error, .spinner) ... */
+.logoutButton:hover {
+  background-color: #810e25;
+  border-color: #e5e7eb;
+}
+
+/* --- Actions (Bouton "Nouvelle demande") --- */
+.actionsHeader {
+  margin-bottom: 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.actionsHeader h2 {
+  font-size: 1.5rem; /* Plus grand */
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.newButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 4px 15px -5px rgba(79, 70, 229, 0.3);
+  transition: all 0.2s ease-in-out;
+}
+
+.newButton:hover {
+  background-color: #4338ca;
+  transform: translateY(-2px);
+  box-shadow: 0 7px 20px -5px rgba(79, 70, 229, 0.4);
+}
+
+/* --- Formulaire de Création --- */
+.formCard {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+  animation: slideDown 0.3s ease-out;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.formTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #111827;
+}
+
+.form { display: flex; flex-direction: column; gap: 1rem; }
+.formGroup { display: flex; flex-direction: column; }
+.formGroup label { margin-bottom: 0.5rem; font-size: 0.875rem; font-weight: 500; color: #374151; }
+
+.input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+  box-sizing: border-box;
+  font-size: 1rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+.formActions { display: flex; gap: 0.75rem; margin-top: 1rem; }
+.submitButton, .cancelButton {
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-weight: 500;
+}
+.submitButton { background-color: #4f46e5; color: white; }
+.submitButton:hover { background-color: #4338ca; }
+.cancelButton { background-color: #e5e7eb; color: #374151; }
+.cancelButton:hover { background-color: #d1d5db; }
+
+/* --- Tableau Élégant --- */
+.tableContainer {
+  background-color: white;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  min-width: 600px;
+  border-collapse: collapse;
+}
+
+.table th, .table td {
+  padding: 1rem 1.5rem; /* Plus d'espace */
+  text-align: left;
+  border-bottom: 1px solid #f3f4f6; /* Bordure plus subtile */
+}
+
+.table th {
+  background-color: #f9fafb;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  color: #6b7280;
+  font-weight: 600;
+  letter-spacing: 0.05em; /* Aération du texte */
+}
+
+/* Animation sur les lignes du tableau */
+.table tbody tr {
+  transition: background-color 0.2s ease-in-out;
+  animation: fadeInRow 0.5s ease-out;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa; /* Effet de survol */
+}
+
+@keyframes fadeInRow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 9999px;
+  display: inline-flex;
+  align-items: center;
+  text-transform: capitalize;
+}
+
+.en_cours { background-color: #fef9c3; color: #854d0e; }
+.ouvert { background-color: #dbeafe; color: #1e40af; }
+.ferme { background-color: #dcfce7; color: #166534; }
+
+/* --- États (Chargement, Erreur, Vide) --- */
+.error, .loading, .emptyState {
+  text-align: center;
+  padding: 3rem;
+  background-color: white;
+  border-radius: 0.75rem;
+  color: #6b7280;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.error {
+  color: #be123c;
+  background-color: #fff1f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.spinner {
+  display: inline-block;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 4px solid #e5e7eb;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
